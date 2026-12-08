@@ -17,9 +17,10 @@ const nextConfig = {
   },
   // NOTE: experimental.optimizePackageImports was removed. It rewrites barrel
   // imports into deep imports, which broke gsap's runtime subpath import (blank
-  // hero) and dropped framer-motion/three's React-internals init in production
-  // (the "ReactCurrentBatchConfig of undefined" crash while scrolling). The
-  // optimization is not worth those runtime failures.
+  // hero). The optimization is not worth that runtime failure.
+  // (The "ReactCurrentBatchConfig of undefined" crash on project pages was a
+  // separate issue: @react-three/fiber v8 on Next 15's React 19. Fixed by
+  // upgrading to React 19 + fiber v9 + drei v10. See README → Troubleshooting.)
 };
 
 export default nextConfig;

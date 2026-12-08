@@ -4,15 +4,17 @@ The official website for Subset Studios — an independent architecture & interi
 
 Built as an editorial monograph rather than a portfolio site.
 
+**Live:** https://subset-studios.vercel.app
+
 ---
 
 ## Stack
 
-- **Next.js 15** (App Router, React 18, TypeScript)
+- **Next.js 15** (App Router, React 19, TypeScript)
 - **Tailwind CSS** with custom design tokens (chartreuse, paper, ink)
 - **GSAP + ScrollTrigger** — hero choreography, scroll-triggered reveals
 - **Framer Motion** — page transitions, mobile menu
-- **Three.js** via `@react-three/fiber` + `drei` — interactive spatial studies on project pages
+- **Three.js** via `@react-three/fiber` v9 + `drei` v10 — interactive spatial studies on project pages
 - **next/font** — self-hosted Archivo Black, Fraunces (variable), Newsreader, Geist Mono
 
 ## What's in here
@@ -77,18 +79,12 @@ The build produces a fully static export of every page (including each project a
 
 ## Deploy to a live URL
 
-### Option A — Vercel (recommended, 90 seconds)
+### Option A — Vercel (current setup)
 
-1. **Push to GitHub** (one-time):
-   ```bash
-   git init && git add . && git commit -m "Initial commit"
-   gh repo create subset-studios --public --source=. --push
-   ```
-   (Or create the repo on GitHub manually and push with the URL it gives you.)
+This repo is connected to the `subset-studios` Vercel project. **Every push to `main` deploys to production** at https://subset-studios.vercel.app. Branches and pull requests get their own preview URLs.
 
-2. Go to [vercel.com/new](https://vercel.com/new) → "Import Git Repository" → pick `subset-studios`
-3. Vercel auto-detects Next.js. Click **Deploy**.
-4. ~60 seconds later you have `subset-studios-xxx.vercel.app`
+To set it up from scratch on another account: [vercel.com/new](https://vercel.com/new) → "Import Git Repository" → pick this repo → **Deploy** (Next.js is auto-detected).
+
 5. **Custom domain:** Vercel dashboard → Settings → Domains → add `subsetstudio.com` (buy via Cloudflare Registrar for ~₹900/yr, point nameservers as Vercel instructs)
 
 ### Option B — Cloudflare Pages
@@ -175,6 +171,12 @@ Run `npm run build` and check the route summary for the per-page bundle sizes �
 - **Sanity CMS integration** — see "Moving to a real CMS" above.
 - **Sitemap.xml & robots.txt** — Next.js can generate these; add when domain is final.
 - **Analytics** — recommend Plausible (privacy-friendly) or Vercel Analytics (one-click).
+
+---
+
+## Troubleshooting
+
+**`Cannot read properties of undefined (reading 'ReactCurrentBatchConfig')` on project pages.** Next.js 15's App Router always runs on React 19 internally. `@react-three/fiber` v8 / `drei` v9 read React 18 internals that no longer exist, so the 3D scene crashes. Keep React at 19, fiber at 9 and drei at 10 — don't downgrade any of them on their own.
 
 ---
 

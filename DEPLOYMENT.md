@@ -103,7 +103,7 @@ Replace that file (keep the name) to change it.
 
 ## 8. Tech notes
 
-- **Stack:** Next.js 15.5.19 · React 18 · TypeScript · Tailwind CSS · GSAP (scroll) ·
+- **Stack:** Next.js 15.5.19 · React 19 · TypeScript · Tailwind CSS · GSAP (scroll) ·
   Framer Motion (transitions) · React Three Fiber / Three.js (3D spatial study).
 - The homepage hero intro is **pure CSS** so it can never fail to a blank screen;
   GSAP/3D are progressive enhancements wrapped to fail silently.

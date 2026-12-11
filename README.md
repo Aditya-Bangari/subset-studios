@@ -6,6 +6,16 @@ Built as an editorial monograph rather than a portfolio site.
 
 **Live:** https://subset-studios.vercel.app
 
+![Subset Studios cover](.github/screenshots/desktop-cover.png)
+
+![Contents: twelve projects, 2019 to 2025](.github/screenshots/desktop-index.png)
+
+<p align="center">
+  <img src=".github/screenshots/mobile-cover.png" width="250" alt="Cover on a phone" />
+  &nbsp;
+  <img src=".github/screenshots/mobile-index.png" width="250" alt="Contents on a phone" />
+</p>
+
 ---
 
 ## Stack
